@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Invitación 15 años - Tatiana Gómez</title>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --vino: #5a0015;
+      --dorado: #d4af37;
+      --blanco: #fff7f8;
+      --texto: #fff;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(180deg, var(--vino), #2e000a);
+      color: var(--texto);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.08);
+      border: 2px solid var(--dorado);
+      border-radius: 20px;
+      padding: 30px 20px;
+      text-align: center;
+      max-width: 450px;
+      width: 100%;
+      box-shadow: 0 0 25px rgba(212, 175, 55, 0.4);
+    }
+
+    h1 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 2.6rem;
+      color: var(--dorado);
+      margin-bottom: 10px;
+    }
+
+    .info p {
+      margin: 10px 0;
+      font-size: 1rem;
+    }
+
+    .highlight { color: var(--dorado); font-weight: 600; }
+
+    .btn {
+      display: inline-block;
+      margin-top: 20px;
+      background: var(--dorado);
+      color: #000;
+      padding: 10px 20px;
+      border-radius: 30px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.3s;
+      border: none;
+    }
+
+    .btn:hover { background: #f1d27a; }
+
+    .hidden { display: none; }
+
+    #confirm-list {
+      text-align: left;
+      margin-top: 15px;
+      background: rgba(0, 0, 0, 0.3);
+      padding: 10px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 600px) {
+      h1 { font-size: 2rem; }
+      .card { padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Quince Años de<br>Tatiana Gómez</h1>
+    <div class="info">
+      <p><span class="highlight">Fecha:</span> Martes 4 de noviembre - 7:00 PM</p>
+      <p><span class="highlight">Lugar:</span> Carrera 9c #27f-30, Barrio Tacaloa</p>
+      <p><span class="highlight">Detalle:</span> Lluvia de sobres</p>
+      <p><span class="highlight">Contacto:</span> 3155291921</p>
+    </div>
+
+    <button class="btn" onclick="abrirConfirmacion()">Confirmar asistencia</button>
+    <button class="btn" onclick="verConfirmados()">Ver confirmados</button>
+
+    <div id="form-confirmar" class="hidden">
+      <p>Escribe tu nombre y número:</p>
+      <input type="text" id="nombre" placeholder="Tu nombre" style="padding:8px;width:90%;margin:5px;border-radius:10px;border:none;">
+      <input type="text" id="numero" placeholder="Tu número o correo" style="padding:8px;width:90%;margin:5px;border-radius:10px;border:none;">
+      <button class="btn" onclick="guardarConfirmacion()">Enviar</button>
+    </div>
+
+    <div id="confirm-list" class="hidden"></div>
+  </div>
+
+  <script>
+    function abrirConfirmacion() {
+      document.getElementById('form-confirmar').classList.toggle('hidden');
+    }
+
+    function guardarConfirmacion() {
+      const nombre = document.getElementById('nombre').value.trim();
+      const numero = document.getElementById('numero').value.trim();
+      if (!nombre || !numero) {
+        alert('Por favor completa tu nombre y número.');
+        return;
+      }
+
+      const nuevo = { nombre, numero };
+      let lista = JSON.parse(localStorage.getItem('confirmados')) || [];
+      lista.push(nuevo);
+      localStorage.setItem('confirmados', JSON.stringify(lista));
+
+      alert('¡Gracias por confirmar, ' + nombre + '!');
+      document.getElementById('nombre').value = '';
+      document.getElementById('numero').value = '';
+      document.getElementById('form-confirmar').classList.add('hidden');
+    }
+
+    function verConfirmados() {
+      const clave = prompt('Introduce la clave para ver los confirmados:');
+      if (clave !== 'Tatiana15') {
+        alert('Clave incorrecta.');
+        return;
+      }
+      const lista = JSON.parse(localStorage.getItem('confirmados')) || [];
+      if (lista.length === 0) {
+        alert('Aún no hay confirmaciones.');
+        return;
+      }
+      const div = document.getElementById('confirm-list');
+      div.innerHTML = '<h4>Personas confirmadas:</h4>' + lista.map(p => `<p>• ${p.nombre} - ${p.numero}</p>`).join('');
+      div.classList.remove('hidden');
+    }
+  </script>
+</body>
+</html>
